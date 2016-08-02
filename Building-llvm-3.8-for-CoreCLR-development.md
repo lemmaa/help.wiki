@@ -1,5 +1,3 @@
-#llvm build
-
 Prepare source directory
 ```
 $ mkdir $HOME/llvm
@@ -8,6 +6,11 @@ $ tar xJf llvm-3.8.0.src.tar.xz
 $ cd llvm-3.8.0.src/tools
 $ tar xJf cfe-3.8.0.src.tar.xz
 $ tar xJf lldb-3.8.0.src.tar.xz
+```
+Apply TLS patch for ARM
+```
+$ cd $HOME/llvm
+$ patch -p1 < 
 ```
 Prepare build directory
 ```
