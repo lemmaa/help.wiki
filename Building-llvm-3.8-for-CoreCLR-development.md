@@ -10,7 +10,7 @@ $ tar xJf lldb-3.8.0.src.tar.xz
 Apply TLS patch for ARM
 ```
 $ cd $HOME/llvm
-$ patch -p1 < 
+$ curl https://raw.githubusercontent.com/lemmaa/help/master/patch/0001-ARM-don-t-attempt-to-merge-litpools-referencing-diff.patch | patch -p1
 ```
 Prepare build directory
 ```
