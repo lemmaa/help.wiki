@@ -1,3 +1,5 @@
+#Building llvm-3.8 for x64
+
 Prepare source directory
 ```
 $ mkdir $HOME/llvm
@@ -48,4 +50,42 @@ $ cat <<END >> ~/.profile
 export PATH=$HOME/llvm-3.8/bin:$PATH
 export LD_LIBRARY_PATH=$HOME/llvm-3.8/lib:$LD_LIBRARY_PATH
 END
+```
+
+#Building lldb-3.8 for arm
+
+Prepare build directory
+```
+$ mkdir $HOME/llvm/build-arm
+$ cd $HOME/llvm/build-arm
+```
+lldb cross compile
+```
+$ export ROOT_FS=$HOME/arm-rootfs-llvm
+
+$ cmake \
+-DCMAKE_INSTALL_PREFIX=$HOME/llvm-3.8-arm \
+-DCMAKE_CROSSCOMPILING=1 \
+-DCMAKE_LIBRARY_ARCHITECTURE=arm-linux-gnueabihf \
+-DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc \
+-DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ \
+-DLLVM_TABLEGEN=$HOME/llvm-3.8/bin/llvm-tblgen \
+-DCLANG_TABLEGEN=$HOME/llvm-3.8/bin/clang-tblgen \
+-DLLVM_HOST_TRIPLE=arm-linux-gnueabihf \
+-DLLVM_TARGET_ARCH='ARM' \
+-DLLVM_TARGETS_TO_BUILD='ARM' \
+-DLLVM_INCLUDE_TESTS=0 \
+-DLLVM_ENABLE_TERMINFO=0 \
+-DLLVM_ENABLE_PIC=1 \
+-DLLDB_DISABLE_LIBEDIT=1 \
+-DLLDB_DISABLE_CURSES=1 \
+-DLLDB_DISABLE_PYTHON=1 \
+-DCMAKE_C_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.0.src/tools/cfe-3.8.0.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.0.src/include" \
+-DCMAKE_CXX_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.0.src/tools/cfe-3.8.0.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.0.src/include" \
+-DLIBXML2_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so.2" \
+-DLIBXML2_INCLUDE_DIR="$ROOT_FS/usr/include/libxml2" \
+-DPYTHON_INCLUDE_DIR="$ROOT_FS/usr/include/python2.7" \
+-DPYTHON_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpython2.7.so" \
+-DCMAKE_BUILD_TYPE=release \
+$HOME/llvm/llvm-3.8.0.src
 ```
