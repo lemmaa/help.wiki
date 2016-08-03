@@ -54,18 +54,19 @@ END
 
 #Building lldb-3.8 for arm
 
-Prepare arm-linux rootfs from coreclr
+Prepare arm-linux rootfs
 ```
-$ cd ~git/coreclr
+# build rootfs for coreclr corss build
+$ cd $HOME/git/coreclr
 $ sudo ROOTFS_DIR=$HOME/arm-rootfs-llvm/ ./cross/build-rootfs.sh arm
 
-# additional dlls
+# install prerequisites
 $ sudo chroot $HOME/arm-rootfs-llvm/ apt-get -y install lzma-dev liblzma5 \
 zlib1g-dev zlib1g openssl libssl-dev libcurl4-openssl-dev \
 libkrb5-dev libxml2-dev python-dev
 
-# fix lib files sym link (for corefx)
-cd $HOME/arm-rootfs-llvm/usr/lib/arm-linux-gnueabihf
+# fix missing symbolic links
+$ cd $HOME/arm-rootfs-llvm/usr/lib/arm-linux-gnueabihf
 sudo mv libcrypto.so libcrypto.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypto.so.1.0.0  libcrypto.so
 sudo mv libz.so libz.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
 sudo mv libssl.so libssl.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
