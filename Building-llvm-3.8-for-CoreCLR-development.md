@@ -36,6 +36,8 @@ $ cmake \
 -DLLVM_BUILD_RUNTIME=0 \
 -DLLVM_INCLUDE_TESTS=0 \
 -DPYTHON_INCLUDE_DIR=/usr/include/python2.7 \
+-DCMAKE_C_FLAGS="-isystem /usr/include -I/usr/include/x86_64-linux-gnu -I$HOME/llvm/llvm-3.8.0.src/tools/cfe-3.8.0.src/include -I$HOME/llvm/build/tools/cfe-3.8.0.src/include" \
+-DCMAKE_CXX_FLAGS="-isystem /usr/include -I/usr/include/x86_64-linux-gnu -I$HOME/llvm/llvm-3.8.0.src/tools/cfe-3.8.0.src/include -I$HOME/llvm/build/tools/cfe-3.8.0.src/include" \
 $HOME/llvm/llvm-3.8.0.src
 ```
 Build & installation
