@@ -69,9 +69,9 @@ libkrb5-dev libxml2-dev python-dev
 
 # fix missing symbolic links
 $ cd $HOME/arm-rootfs-llvm/usr/lib/arm-linux-gnueabihf
-sudo mv libcrypto.so libcrypto.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypto.so.1.0.0  libcrypto.so
-sudo mv libz.so libz.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
-sudo mv libssl.so libssl.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
+sudo rm libcrypto.so libcrypto.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypto.so.1.0.0  libcrypto.so
+sudo rm libz.so libz.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
+sudo rm libssl.so libssl.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
 ...
 ```
 Prepare build directory
