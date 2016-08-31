@@ -12,7 +12,7 @@ $ tar xJf lldb-3.8.0.src.tar.xz
 Apply TLS patch for ARM
 (https://github.com/dotnet/coreclr/blob/master/Documentation/building/linux-instructions.md#how-to-enable--o3-optimization-level-for-armlinux)
 ```
-$ cd $HOME/llvm
+$ cd $HOME/llvm/llvm-3.8.0.src
 $ curl https://raw.githubusercontent.com/lemmaa/help/master/patch/0001-ARM-don-t-attempt-to-merge-litpools-referencing-diff.patch | patch -p1
 ```
 Prepare build directory
