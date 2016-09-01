@@ -45,6 +45,10 @@ Build & installation
 $ make -j8
 $ make install
 ```
+Copy a binary missed by installer
+```
+$ cp bin/clang-tblgen $HOME/llvm-3.8/bin
+```
 Set running environment
 ```
 $ cat <<END >> ~/.profile
@@ -108,4 +112,13 @@ $ cmake \
 -DPYTHON_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpython2.7.so" \
 -DCMAKE_BUILD_TYPE=release \
 $HOME/llvm/llvm-3.8.0.src
+```
+Build & installation
+```
+$ make -j8
+$ make install
+```
+Copy a binary missed by installer
+```
+$ cp bin/clang-tblgen $HOME/llvm-3.8-arm/bin
 ```
