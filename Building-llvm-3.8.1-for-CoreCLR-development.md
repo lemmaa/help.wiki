@@ -102,8 +102,6 @@ $ cmake \
 -DLLVM_INCLUDE_TESTS=0 \
 -DLLVM_ENABLE_TERMINFO=0 \
 -DLLVM_ENABLE_PIC=1 \
--DLLDB_DISABLE_LIBEDIT=1 \
--DLLDB_DISABLE_CURSES=1 \
 -DCMAKE_C_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
 -DCMAKE_CXX_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
 -DLIBXML2_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so.2" \
