@@ -104,7 +104,7 @@ $ cmake \
 -DLLVM_ENABLE_PIC=1 \
 -DCMAKE_C_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
 -DCMAKE_CXX_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
--DLIBXML2_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so.2" \
+-DLIBXML2_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so" \
 -DLIBXML2_INCLUDE_DIR="$ROOT_FS/usr/include/libxml2" \
 -DPYTHON_INCLUDE_DIR="$ROOT_FS/usr/include/python2.7" \
 -DPYTHON_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpython2.7.so" \
