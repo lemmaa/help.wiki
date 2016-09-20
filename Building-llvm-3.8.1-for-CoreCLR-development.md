@@ -1,5 +1,9 @@
 #Building llvm-3.8.1 for x64
 
+Prerequsities
+```
+$ sudo apt-get build-dep llvm-toolchain-3.6
+```
 Prepare source directory
 ```
 $ mkdir $HOME/llvm
