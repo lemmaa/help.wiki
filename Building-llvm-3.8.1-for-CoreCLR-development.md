@@ -74,9 +74,9 @@ libkrb5-dev libxml2-dev build-essential swig python2.7-dev libedit-dev libncurse
 
 # fix missing symbolic links
 $ cd $HOME/arm-rootfs-llvm/usr/lib/arm-linux-gnueabihf
-sudo rm libcrypto.so libcrypto.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypto.so.1.0.0  libcrypto.so
-sudo rm libz.so libz.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
-sudo rm libssl.so libssl.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
+sudo rm libcrypto.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypto.so.1.0.0  libcrypto.so
+sudo rm libz.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
+sudo rm libssl.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
 ...
 ```
 Prepare build directory
