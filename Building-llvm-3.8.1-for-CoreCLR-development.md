@@ -122,3 +122,15 @@ Copy a binary missed by installer
 ```
 $ cp bin/clang-tblgen $HOME/llvm-3.8.1-arm/bin
 ```
+Add env variables to `.profile`
+```
+$ cat - <<END >> ~/.profile
+#
+# Setting env variables for clang/llvm/lldb
+#
+export LLVM_HOME="\$HOME/llvm-3.8.1"
+export PATH="\$LLVM_HOME/bin:\$PATH"
+export LD_LIBRARY_PATH="\$LLVM_HOME/lib:\$LD_LIBRARY_PATH"
+export PYTHONPATH=\`lldb -P\`
+END
+```
