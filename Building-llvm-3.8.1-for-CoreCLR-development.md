@@ -122,7 +122,7 @@ Copy a binary missed by installer
 ```
 $ cp bin/clang-tblgen $HOME/llvm-3.8.1-arm/bin
 ```
-Add env variables to `.profile`
+Add useful env variables to `.profile`
 ```
 $ cat - <<END >> ~/.profile
 #
