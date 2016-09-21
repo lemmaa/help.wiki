@@ -94,8 +94,8 @@ $ cmake \
 -DCMAKE_LIBRARY_ARCHITECTURE=arm-linux-gnueabihf \
 -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc \
 -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ \
--DCMAKE_C_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
--DCMAKE_CXX_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
+-DCMAKE_C_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include -I$ROOT_FS/usr/include/python2.7 -I$ROOT_FS/usr/include/libxml2" \
+-DCMAKE_CXX_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include -I$ROOT_FS/usr/include/python2.7 -I$ROOT_FS/usr/include/libxml2" \
 -DLLVM_TABLEGEN=$HOME/llvm-3.8.1/bin/llvm-tblgen \
 -DCLANG_TABLEGEN=$HOME/llvm-3.8.1/bin/clang-tblgen \
 -DLLVM_HOST_TRIPLE=arm-linux-gnueabihf \
