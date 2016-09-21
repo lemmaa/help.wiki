@@ -115,8 +115,13 @@ $ cmake \
 -DLLVM_TARGETS_TO_BUILD='ARM' \
 -DLLVM_INCLUDE_TESTS=0 \
 -DLLVM_ENABLE_PIC=1 \
+-DLLVM_ENABLE_DOXYGEN=0 \
+-DLLVM_ENABLE_TERMINFO=0 \
+-DLLVM_INCLUDE_EXAMPLES=0 \
+-DLLVM_BUILD_RUNTIME=0 \
+-DLLVM_INCLUDE_TESTS=0 \
 -DLIBXML2_INCLUDE_DIR="$ROOT_FS/usr/include/libxml2" \
--DLIBXML2_LIBRARY="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so" \
+-DLIBXML2_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so" \
 -DPYTHON_INCLUDE_DIR="$ROOT_FS/usr/include/python2.7" \
 -DPYTHON_LIBRARY="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpython2.7.so" \
 -DPYTHON_EXECUTABLE="$ROOT_FS/usr/bin/python2.7" \
