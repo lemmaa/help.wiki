@@ -98,15 +98,18 @@ $ cmake \
 -DCMAKE_CXX_FLAGS="-isystem $ROOT_FS/usr/include -I$ROOT_FS/usr/include/arm-linux-gnueabihf -I$HOME/llvm/llvm-3.8.1.src/tools/cfe-3.8.1.src/include -I$HOME/llvm/build-arm/tools/cfe-3.8.1.src/include" \
 -DLLVM_TABLEGEN=$HOME/llvm-3.8.1/bin/llvm-tblgen \
 -DCLANG_TABLEGEN=$HOME/llvm-3.8.1/bin/clang-tblgen \
--DLLVM_HOST_TRIPLE=arm-unknown-linux-gnueabihf \
+-DLLVM_HOST_TRIPLE=arm-linux-gnueabihf \
 -DLLVM_TARGET_ARCH='ARM' \
 -DLLVM_TARGETS_TO_BUILD='ARM' \
 -DLLVM_INCLUDE_TESTS=0 \
 -DLLVM_ENABLE_PIC=1 \
 -DLIBXML2_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libxml2.so" \
 -DLIBXML2_INCLUDE_DIR="$ROOT_FS/usr/include/libxml2" \
+-DPYTHON_EXECUTABLE="$ROOT_FS/usr/bin/python2.7" \
 -DPYTHON_INCLUDE_DIR="$ROOT_FS/usr/include/python2.7" \
--DPYTHON_LIBRARIES="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpython2.7.so" \
+-DPYTHON_LIBRARY="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpython2.7.so" \
+-DCURSES_LIBRARY="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libcurses.so" \
+-DCURSES_PANEL_LIBRARY="$ROOT_FS/usr/lib/arm-linux-gnueabihf/libpanel.so" \
 -DCMAKE_BUILD_TYPE=release \
 $HOME/llvm/llvm-3.8.1.src
 ```
