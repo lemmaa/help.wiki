@@ -4,10 +4,13 @@ Prepare source directory
 ```
 $ mkdir $HOME/llvm
 $ cd $HOME/llvm
+$ wget http://releases.llvm.org/3.8.0/llvm-3.8.0.src.tar.xz
+$ wget http://releases.llvm.org/3.8.0/cfe-3.8.0.src.tar.xz
+$ wget http://releases.llvm.org/3.8.0/lldb-3.8.0.src.tar.xz
 $ tar xJf llvm-3.8.0.src.tar.xz
 $ cd llvm-3.8.0.src/tools
-$ tar xJf cfe-3.8.0.src.tar.xz
-$ tar xJf lldb-3.8.0.src.tar.xz
+$ tar xJf ../../cfe-3.8.0.src.tar.xz
+$ tar xJf ../../lldb-3.8.0.src.tar.xz
 ```
 Apply TLS patch for ARM
 (https://github.com/dotnet/coreclr/blob/master/Documentation/building/linux-instructions.md#how-to-enable--o3-optimization-level-for-armlinux)
