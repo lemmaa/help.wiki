@@ -74,12 +74,16 @@ $ sudo chroot $HOME/arm-rootfs-llvm/ apt-get -y install lzma-dev liblzma5 \
 zlib1g-dev zlib1g openssl libssl-dev libcurl4-openssl-dev \
 libkrb5-dev libxml2-dev python-dev
 
-# fix missing symbolic links
+# fix invalid symbolic links (absolute path -> relative path)
 $ cd $HOME/arm-rootfs-llvm/usr/lib/arm-linux-gnueabihf
-sudo rm libcrypto.so libcrypto.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypto.so.1.0.0  libcrypto.so
-sudo rm libz.so libz.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
-sudo rm libssl.so libssl.so.x; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
-...
+$ sudo rm -f libcrypt.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcrypt.so.1 libcrypt.so
+$ sudo rm -f libcom_err.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libcom_err.so.2 libcom_err.so
+$ sudo rm -f libexpat.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libexpat.so.1.6.0 libexpat.so
+$ sudo rm -f libgcrypt.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libgcrypt.so.11.8.2 libgcrypt.so
+$ sudo rm -f libgpg-error.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libgpg-error.so.0 libgpg-error.so
+$ sudo rm -f libssl.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libssl.so.1.0.0 libssl.so
+$ sudo rm -f libz.so; sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1.2.8 libz.so
+
 ```
 Prepare build directory
 ```
