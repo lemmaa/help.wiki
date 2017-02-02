@@ -1,5 +1,9 @@
 #Building llvm-3.8 for x64
 
+A script that performs the following steps at once.
+* https://github.com/lemmaa/bin/blob/master/build-llvm-3.8.sh
+* https://github.com/lemmaa/bin/blob/master/build-llvm-3.8-arm.sh
+
 Prepare source directory
 ```
 $ mkdir $HOME/llvm
